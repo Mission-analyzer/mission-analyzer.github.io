@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mission-analyzer.github.io/sitemap.xml

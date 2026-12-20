@@ -1,0 +1,20 @@
+title: Mission Analyzer
+description: Free fixed-wing UAV simulator for ArduPlane SITL with a nose camera, HUD, 3D city and thermal view. Articles on how it is built.
+url: https://mission-analyzer.github.io
+baseurl: ""
+lang: en
+author: Serhii Horbachevskyi
+repo: https://github.com/Mission-analyzer/Mission-analyzer-python
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-sitemap
+defaults:
+  - scope:
+      path: "posts"
+    values:
+      layout: post
+exclude:
+  - README.md

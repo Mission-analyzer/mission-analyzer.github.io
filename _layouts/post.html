@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<nav class="top"><a href="{{ '/' | relative_url }}">← Mission Analyzer</a></nav>
+<article>
+<h1 class="post">{{ page.title }}</h1>
+<div class="meta">{{ page.date | date: "%-d %B %Y" }}</div>
+{{ content }}
+</article>
+<div class="discuss">
+<a class="btn" href="{{ page.discussion }}">Discuss on GitHub</a>
+<a class="btn sec" href="{{ site.repo }}/releases/latest">Download Mission Analyzer</a>
+</div>
