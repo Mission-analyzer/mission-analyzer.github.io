@@ -9,7 +9,7 @@ When one person builds a simulator and several people fly it, the main question 
 
 That is why Mission Analyzer has kept a log from the very beginning: `sim_commands.log`, next to the program. It is not a task manager yet — nothing assigns or schedules work by itself. But it already is task management: the program records what happened, and the developer reads the records, finds the cause and decides what to do. A flight is a test session, and the log is its report.
 
-![Where the log comes from: seven sources write into one file; the pilot sends it, the developer finds the cause, and the next flight checks the fix](/images/log_flow.png)
+![Where the log comes from: seven sources write into one file; the pilot sends it, the developer finds the cause, and the next flight checks the fix](/images/log_flow.png){: width="1600" height="900"}
 
 *Where the log comes from: seven sources write into one file; the pilot sends it, the developer finds the cause, and the next flight checks the fix.*
 

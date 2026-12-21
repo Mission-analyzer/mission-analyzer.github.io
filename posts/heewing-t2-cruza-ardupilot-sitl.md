@@ -11,7 +11,7 @@ Our Cruza is slightly modified: it carries a pitot tube from a larger UAV, and t
 
 ## A 3D model from code
 
-![Heewing T2 Cruza 3D model built in OpenSCAD](/images/cruza/n0_model3d_en.png)
+![Heewing T2 Cruza 3D model built in OpenSCAD](/images/cruza/n0_model3d_en.png){: width="834" height="595"}
 
 The 3D model was built programmatically from drawing dimensions in OpenSCAD, a CAD tool where you write the model as code instead of drawing it with a mouse. A real airplane is described by curved surfaces; here it is assembled from simple solids:
 - the fuselage is a stretched sphere (an ellipsoid);
@@ -22,7 +22,7 @@ All dimensions are parameters at the top of the file, and changing one number re
 
 ## The pitot tube
 
-![CUAV SKYE 2 pitot tube on the Cruza](/images/cruza/pitot_skye2.jpg)
+![CUAV SKYE 2 pitot tube on the Cruza](/images/cruza/pitot_skye2.jpg){: width="1539" height="860"}
 
 Our Cruza carries a CUAV SKYE 2, an airspeed sensor made for larger UAVs: a pitot tube with a 35 W heater, DroneCAN connection, 6S and higher supply. The heater worked fine: the sensor temperature stayed at 42–44 °C for the whole flight.
 
@@ -67,7 +67,7 @@ An honest limitation: data like this pins down the ratios of the coefficients we
 
 Takeoff was the priority: after the throw the model must not sag more than a meter, and then it must climb confidently.
 
-![Hand launch: model before and after the fit against the real flight](/images/cruza/n1_launch_en.png)
+![Hand launch: model before and after the fit against the real flight](/images/cruza/n1_launch_en.png){: width="1320" height="506"}
 
 | Test | Model before fit | Model after fit |
 |---|---|---|
@@ -78,19 +78,19 @@ Takeoff was the priority: after the throw the model must not sag more than a met
 
 Real throws for comparison (with the barometer correction): +34 m in 8 s in the first flight; in the second, a 0.7 m sag, then +15 m in 8 s.
 
-![Elevator in level flight: model vs real plane](/images/cruza/n2_trim_en.png)
+![Elevator in level flight: model vs real plane](/images/cruza/n2_trim_en.png){: width="935" height="495"}
 
 Elevator in level flight: the fitted model passes through the real plane's points, with the elevator neutral at 19–20 m/s.
 
-![Thrust versus throttle: SITL vs real plane](/images/cruza/n3_thrust_en.png)
+![Thrust versus throttle: SITL vs real plane](/images/cruza/n3_thrust_en.png){: width="935" height="495"}
 
 Thrust versus throttle: the SITL straight line against the real plane's thrust computed from the accelerometer.
 
-![Throttle for level flight: model vs real plane](/images/cruza/n4_level_en.png)
+![Throttle for level flight: model vs real plane](/images/cruza/n4_level_en.png){: width="935" height="495"}
 
 Throttle for level flight: at 21–27 m/s the model needs about 5% less throttle than the real plane; at 29–33 m/s they match.
 
-![Roll and pitch stick steps in FBWA: model vs real plane](/images/cruza/n5_steps_en.png)
+![Roll and pitch stick steps in FBWA: model vs real plane](/images/cruza/n5_steps_en.png){: width="1210" height="660"}
 
 Stick steps in FBWA: on a 45° roll step the model reaches ~40° in about 1 s. On a 25° pitch step it reaches 23–24°, with a slow ±5° oscillation remaining. The glide at low throttle is steeper than in reality: at idle SITL produces negative thrust.
 

@@ -9,7 +9,7 @@ Mission Analyzer was born in Ukraine, and almost all of its flights so far have 
 
 We are at the very beginning of the road. The simulator has hardly flown outside Ukraine, so every flight in a new country is valuable to us. Try it and ask questions in the comments — we will do our best to answer.
 
-![My map as an example: the Ground model layer around Kyiv on the Maps & 3D tab](/images/ground_model.jpg)
+![My map as an example: the Ground model layer around Kyiv on the Maps & 3D tab](/images/ground_model.jpg){: width="1920" height="990"}
 
 *My own map as an example: the Maps & 3D tab with the Ground model layer around Kyiv. Green squares are prepared and stored on the flash drive; red squares are where the ground model is still missing for the loaded mission ("6 missing for mission" in the summary below). In your country it works the same way: select your area with the right mouse button, download it and build the ground model.*
 
