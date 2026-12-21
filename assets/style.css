@@ -7,7 +7,7 @@ header{padding:40px 0 24px;border-bottom:1px solid var(--line)}
 h1{margin:0;font-size:40px;letter-spacing:-.5px;line-height:1.2}
 h1 small{font-size:18px;color:#96c896;font-weight:400;margin-left:10px}
 .tag{color:var(--accent);margin:6px 0 18px;font-size:19px}
-.hero{display:block;width:100%;border:1px solid var(--line);border-radius:6px}
+.hero{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
 .btns,.discuss{margin:22px 0 4px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{background:var(--green);color:#fff;text-decoration:none;padding:10px 20px;border-radius:4px;font-weight:600}
 .btn.sec{background:transparent;border:1px solid var(--green);color:var(--link)}
