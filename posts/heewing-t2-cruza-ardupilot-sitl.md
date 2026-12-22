@@ -11,14 +11,16 @@ Our Cruza is slightly modified: it carries a pitot tube from a larger UAV, and t
 
 ## A 3D model from code
 
-![Heewing T2 Cruza 3D model built in OpenSCAD](/images/cruza/n0_model3d_en.png){: width="834" height="595"}
+![Heewing T2 Cruza 3D model built in OpenSCAD](/images/cruza/n0_model3d_en.png){: width="1272" height="660"}
 
 The 3D model was built programmatically from drawing dimensions in OpenSCAD, a CAD tool where you write the model as code instead of drawing it with a mouse. A real airplane is described by curved surfaces; here it is assembled from simple solids:
-- the fuselage is a stretched sphere (an ellipsoid);
-- each wing half is the convex hull of two flattened cylinders: 230 mm chord at the root and 175 mm at the tip, shifted back, which gives taper and sweep;
+- the fuselage is a stretched sphere (an ellipsoid) with a blunted nose;
+- each wing half is the convex hull of two flattened cylinders: about 285 mm chord at the fuselage and 180 mm at the tip, which gives the taper;
 - the tail boom is a cylinder, the tail surfaces are plates.
 
-All dimensions are parameters at the top of the file, and changing one number rebuilds the model. This is accurate enough for a simulator: the camera and collision checks need the size and silhouette, not the airfoil shape. The 1200 mm span, the wing area and the mean chord from the same geometry are used in the aerodynamic model.
+All dimensions are parameters at the top of the file, and changing one number rebuilds the model. This is accurate enough for a simulator: the camera and collision checks need the size and silhouette, not the airfoil shape. The 1200 mm span is used in the aerodynamic model. The wing area and mean chord there (0.2455 m² and 0.206 m) are reference values: the coefficients were fitted together with them, so change them only together with the coefficients.
+
+![Heewing T2 Cruza main dimensions, top view](/images/cruza/cruza_dimensions_en.png){: width="1320" height="1144"}
 
 ## The pitot tube
 
@@ -96,11 +98,11 @@ Stick steps in FBWA: on a 45° roll step the model reaches ~40° in about 1 s. O
 
 ## Hand launch
 
-You can't throw a plane by hand in SITL, so a Lua script, cruza_launch.lua, does the launch. In AUTO it fires right after ARM; in other modes, once the throttle is above half. The script puts the plane 2 m above the launch point:
-- nose up 10°;
-- airspeed 14 m/s, directed 4° upward, which gives an angle of attack of about 6°, as in a real throw.
+The throw is done by a Lua script, cruza_launch.lua: [full text and installation](/posts/hand-launch-ardupilot-sitl-lua.html). In AUTO it fires right after ARM; in other modes, once the throttle is above half. The script puts the plane 2 m above the launch point:
+- nose up 15°;
+- airspeed 15 m/s, directed 5° upward, which gives an angle of attack of about 10°.
 
-The pilot throws the plane mostly forward, for horizontal speed, not upward. The 14 m/s is the throw plus the slipstream of the two propellers: SITL thrust does not increase at low airspeed, and from a real throw of ~10 m/s the model would sag about five meters. The method is the same as in the official ArduPilot example sim_arming_pos.lua.
+The pilot throws the plane mostly forward, for horizontal speed, not upward. The 15 m/s is the throw plus the slipstream of the two propellers: SITL thrust does not increase at low airspeed, and from a real throw of ~10 m/s the model would sag about five meters. The script uses the `sim:set_pose` function.
 
 ## Files
 
