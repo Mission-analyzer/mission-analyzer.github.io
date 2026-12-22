@@ -9,7 +9,7 @@ h1 small{font-size:18px;color:#96c896;font-weight:400;margin-left:10px}
 .tag{color:var(--accent);margin:6px 0 18px;font-size:19px}
 .hero{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
 .btns,.discuss{margin:22px 0 4px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{background:var(--green);color:#fff;text-decoration:none;padding:10px 20px;border-radius:4px;font-weight:600}
+.btn{background:#1a812d;color:#fff;text-decoration:none;padding:10px 20px;border-radius:4px;font-weight:600}
 .btn.sec{background:transparent;border:1px solid var(--green);color:var(--link)}
 .about{color:var(--muted);margin:18px 0 0}
 h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:38px 0 10px;font-weight:600}
