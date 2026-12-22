@@ -2,7 +2,7 @@
 title: "Hand launch of a plane in ArduPilot SITL: a Lua script"
 description: "A Lua script that hand-launches a fixed-wing plane in ArduPlane SITL, shown on the Heewing T2 Cruza: how it works, installation, parameters and how to adapt it to another aircraft."
 date: 2026-12-22
-discussion: https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/23
+discussion: https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/26
 ---
 
 The Heewing T2 Cruza takes off from the hand, but in the ArduPilot simulator (SITL) the plane sits on the ground. This script does the throw for you.
