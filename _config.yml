@@ -16,5 +16,9 @@ defaults:
       path: "posts"
     values:
       layout: post
+  - scope:
+      path: "google941c58414cb510d7.html"
+    values:
+      sitemap: false
 exclude:
   - README.md
