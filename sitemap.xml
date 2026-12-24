@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://mission-analyzer.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://mission-analyzer.github.io/posts/hand-launch-ardupilot-sitl-lua.html</loc>
+  </url>
+  <url>
+    <loc>https://mission-analyzer.github.io/posts/heewing-t2-cruza-ardupilot-sitl.html</loc>
+  </url>
+  <url>
+    <loc>https://mission-analyzer.github.io/posts/prepare-your-area-map-3d.html</loc>
+  </url>
+  <url>
+    <loc>https://mission-analyzer.github.io/posts/pyro-cartridge-launch-ardupilot-sitl.html</loc>
+  </url>
+  <url>
+    <loc>https://mission-analyzer.github.io/posts/simulator-log.html</loc>
+  </url>
+</urlset>
