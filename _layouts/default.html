@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {% if page.title %}{% assign t = page.title | append: " — " | append: site.title %}{% else %}{% assign t = site.title | append: " — fixed-wing UAV simulator for ArduPilot SITL" %}{% endif %}
 {% assign d = page.description | default: site.description %}
+{% assign img = "/images/social_preview.jpg" %}{% if page.layout == "post" %}{% assign bits = content | split: 'src="/images/' %}{% if bits.size > 1 %}{% assign first = bits[1] | split: '"' | first %}{% assign img = "/images/" | append: first %}{% endif %}{% endif %}{% if page.image %}{% assign img = page.image %}{% endif %}
 <title>{{ t }}</title>
 <meta name="description" content="{{ d | escape }}">
 <meta name="author" content="{{ site.author }}">
@@ -14,12 +15,25 @@
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
 <meta property="og:description" content="{{ d | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
-<meta property="og:image" content="{{ '/images/social_preview.jpg' | absolute_url }}">
+<meta property="og:image" content="{{ img | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
-</head>
+{% if page.layout == "post" %}<meta property="article:published_time" content="{{ page.date | date: "%Y-%m-%d" }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"TechArticle","headline":{{ page.title | jsonify }},"description":{{ d | jsonify }},"image":{{ img | absolute_url | jsonify }},"datePublished":"{{ page.date | date: "%Y-%m-%d" }}","dateModified":"{{ page.updated | default: page.date | date: "%Y-%m-%d" }}","inLanguage":"{{ site.lang }}","author":{"@type":"Person","name":{{ site.author | jsonify }},"url":{{ "/" | absolute_url | jsonify }}},"publisher":{"@type":"Person","name":{{ site.author | jsonify }}},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ site.title | jsonify }},"item":{{ "/" | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }}}]}
+]}
+</script>
+{% elsif page.url == "/" %}<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ "/" | absolute_url | jsonify }},"inLanguage":"{{ site.lang }}"},
+{"@type":"SoftwareApplication","name":{{ site.title | jsonify }},"description":{{ site.description | jsonify }},"url":{{ "/" | absolute_url | jsonify }},"image":{{ img | absolute_url | jsonify }},"operatingSystem":"Windows","applicationCategory":"SimulationApplication","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":{{ site.repo | append: "/releases/latest" | jsonify }},"author":{"@type":"Person","name":{{ site.author | jsonify }}},"sameAs":{{ site.repo | jsonify }}}
+]}
+</script>
+{% endif %}</head>
 <body><div class="wrap">
 <main>
 {{ content }}

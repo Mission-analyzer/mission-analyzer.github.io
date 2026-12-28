@@ -7,7 +7,11 @@ layout: default
 <div class="meta">{{ page.date | date: "%-d %B %Y" }}</div>
 {{ content }}
 </article>
-<div class="discuss">
+{% assign all = site.pages | where: "layout", "post" | sort: "date" | reverse %}{% assign n = all.size %}{% if n > 1 %}{% for p in all %}{% if p.url == page.url %}{% assign here = forloop.index0 %}{% endif %}{% endfor %}<h2 class="sec">Read next</h2>
+<ul class="list">
+{% for i in (1..3) %}{% if i < n %}{% assign k = here | plus: i | modulo: n %}{% assign p = all[k] %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><time>{{ p.date | date: "%Y-%m-%d" }}</time></li>
+{% endif %}{% endfor %}</ul>
+{% endif %}<div class="discuss">
 <a class="btn" href="{{ page.discussion }}">Discuss on GitHub</a>
 <a class="btn sec" href="{{ site.repo }}/releases/latest">Download Mission Analyzer</a>
 </div>
