@@ -2,7 +2,7 @@
 title: "Landmark catalogs in a UAV simulator: from airfields to TV towers, petrol stations and truck lay-bys"
 description: "Open landmark catalogs for a fixed-wing UAV simulator: airfields, bridges, TV towers, petrol stations, truck lay-bys and offshore platforms of Ukraine. File naming, GeoJSON format and an example entry."
 date: 2026-12-29
-discussion: https://github.com/Mission-analyzer/Mission-analyzer-python/discussions
+discussion: https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/28
 ---
 
 In early December we opened the [airfield catalogs of Ukraine and Belarus](https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/20). Back then it was about one kind of object. Mission Analyzer now has eight kinds of catalogs, and the latest three, TV towers, petrol stations and truck lay-bys, appeared at the end of December.
@@ -17,10 +17,10 @@ The list grew along with our flights. High up, an airfield is enough: a concrete
 |---|---|---|
 | Airfields | 103 in Ukraine, 22 in Belarus | `airfields_ua.dat`, `airfields_by.dat` |
 | Bridges | 4 large bridges: three in Kyiv and the Crimean Bridge | `bridges_ua.geojson` |
-| City landmarks | more than 60 in Kyiv: stations, churches, monuments, notable buildings | `monuments_kiev.geojson` |
+| City landmarks | more than 60 in Kyiv: stations, churches, monuments, notable buildings | `monuments_kyiv.geojson` |
 | Offshore platforms | 12 fixed platforms in the Black Sea | `sea_platforms_ua.geojson` |
 | TV towers | 90 towers and masts in Ukraine, 100 m and taller | `tv_towers_ua.geojson` |
-| Street lighting | when the lights are on in Kyiv, plus lamps missing from the map data | `street_lights_kiev.geojson` |
+| Street lighting | when the lights are on in Kyiv, plus lamps missing from the map data | `street_lights_kyiv.geojson` |
 | Petrol stations | 6420 across Ukraine | `fuel_stations_ua.geojson` |
 | Truck lay-bys | 27 in Ukraine, the list has only been started | `truck_stops_ua.geojson` |
 
@@ -31,7 +31,7 @@ The program builds all other bridges, ordinary houses, roads and power line pylo
 A file name consists of the kind of object and the place it covers:
 
 - **A national catalog** gets a country code: `ua` for Ukraine, `by` for Belarus. For example, `airfields_ua.dat`, `airfields_by.dat`, `tv_towers_ua.geojson`.
-- **A city catalog** gets the name of the city: `kiev` for Kyiv. For example, `monuments_kiev.geojson`.
+- **A city catalog** gets the name of the city: `kyiv` for Kyiv. For example, `monuments_kyiv.geojson`.
 
 The name tells you at once what is inside and where it is. A new country or city is added as a separate file, so nobody has to touch someone else's list.
 
