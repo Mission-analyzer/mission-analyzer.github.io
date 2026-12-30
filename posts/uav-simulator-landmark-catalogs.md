@@ -9,7 +9,7 @@ In early December we opened the [airfield catalogs of Ukraine and Belarus](https
 
 The list grew along with our flights. High up, an airfield is enough: a concrete runway can be seen from far away. The lower you fly, the smaller the things you recognise a place by: a bridge, a railway station, a petrol station on the highway, trucks at the roadside.
 
-![Map of Ukraine with the national catalogs: 6420 petrol stations, 103 airfields, 90 TV towers, 27 truck lay-bys and 12 offshore platforms](/images/catalogs/catalogs_map_en.png){: width="1600" height="1060"}
+![Map of Ukraine with the national catalogs: 6420 petrol stations, 103 airfields, 102 TV towers, 27 truck lay-bys and 12 offshore platforms](/images/catalogs/catalogs_map_en.png){: width="1600" height="1060"}
 
 ## What we have now
 
@@ -19,7 +19,7 @@ The list grew along with our flights. High up, an airfield is enough: a concrete
 | Bridges | 4 large bridges: three in Kyiv and the Crimean Bridge | `bridges_ua.geojson` |
 | City landmarks | more than 60 in Kyiv: stations, churches, monuments, notable buildings | `monuments_kyiv.geojson` |
 | Offshore platforms | 12 fixed platforms in the Black Sea | `sea_platforms_ua.geojson` |
-| TV towers | 90 towers and masts in Ukraine, 100 m and taller | `tv_towers_ua.geojson` |
+| TV towers | 102 towers and masts in Ukraine, 100 m and taller | `tv_towers_ua.geojson` |
 | Street lighting | when the lights are on in Kyiv, plus lamps missing from the map data | `street_lights_kyiv.geojson` |
 | Petrol stations | 6420 across Ukraine | `fuel_stations_ua.geojson` |
 | Truck lay-bys | 27 in Ukraine, the list has only been started | `truck_stops_ua.geojson` |
@@ -39,7 +39,7 @@ The name tells you at once what is inside and where it is. A new country or city
 
 ![TV towers of different designs in the simulator camera](/images/catalogs/tv_towers.jpg){: width="1100" height="582"}
 
-A TV tower can be seen from farther away than any other landmark. The tallest one, in Kyiv, rises to 385 m, and more than half of the list is taller than 180 m.
+A TV tower can be seen from farther away than any other landmark. The tallest one, in Kyiv, rises to 385 m, and almost half of the list is taller than 180 m.
 
 - **The towers differ.** Those in Lviv, Khmelnytskyi and Vinnytsia were built to different designs, and you can tell them apart in the camera. The models follow the dimensions of the standard designs. Where the design is unknown, the model is generic.
 - **Masts have guy wires.** The wires count as obstacles too, so flying close to a mast is dangerous.
