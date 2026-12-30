@@ -15,14 +15,16 @@ The list grew along with our flights. High up, an airfield is enough: a concrete
 
 | Catalog | What is in it | File |
 |---|---|---|
-| Airfields | 103 in Ukraine, 22 in Belarus | `airfields_ua.dat`, `airfields_by.dat` |
+| Airfields | 103 in Ukraine, 22 in Belarus | [`airfields_ua.dat`](https://github.com/Mission-analyzer/Mission-analyzer-python/blob/main/geodata/airfields_ua.dat), [`airfields_by.dat`](https://github.com/Mission-analyzer/Mission-analyzer-python/blob/main/geodata/airfields_by.dat) |
 | Bridges | 4 large bridges: three in Kyiv and the Crimean Bridge | `bridges_ua.geojson` |
 | City landmarks | more than 60 in Kyiv: stations, churches, monuments, notable buildings | `monuments_kyiv.geojson` |
 | Offshore platforms | 12 fixed platforms in the Black Sea | `sea_platforms_ua.geojson` |
-| TV towers | 102 towers and masts in Ukraine, 100 m and taller | `tv_towers_ua.geojson` |
+| TV towers | 102 towers and masts in Ukraine, 100 m and taller | [`tv_towers_ua.geojson`](https://github.com/Mission-analyzer/Mission-analyzer-python/blob/main/geodata/tv_towers_ua.geojson) |
 | Street lighting | when the lights are on in Kyiv, plus lamps missing from the map data | `street_lights_kyiv.geojson` |
-| Petrol stations | 6420 across Ukraine | `fuel_stations_ua.geojson` |
-| Truck lay-bys | 27 in Ukraine, the list has only been started | `truck_stops_ua.geojson` |
+| Petrol stations | 6420 across Ukraine | [`fuel_stations_ua.geojson`](https://github.com/Mission-analyzer/Mission-analyzer-python/blob/main/geodata/fuel_stations_ua.geojson) |
+| Truck lay-bys | 27 in Ukraine, the list has only been started | [`truck_stops_ua.geojson`](https://github.com/Mission-analyzer/Mission-analyzer-python/blob/main/geodata/truck_stops_ua.geojson) |
+
+The airfield, TV tower, petrol station and truck lay-by catalogs are already in the [project repository](https://github.com/Mission-analyzer/Mission-analyzer-python/tree/main/geodata): click a file name in the table to open it. You can download and use them without the program.
 
 The program builds all other bridges, ordinary houses, roads and power line pylons itself from open maps. A catalog holds what a pilot has to recognise at a glance, or what the open data lacks.
 
