@@ -9,6 +9,23 @@ layout: default
 <p class="about">A Windows desktop app for preparing ArduPilot fixed-wing missions and flying them in ArduPlane SITL. Runs offline from a USB stick. Below are articles about how it is built.</p>
 </header>
 
+<h2 class="sec">Quick start</h2>
+<div class="quick">
+<ul>
+<li><b>System:</b> 64-bit Windows. No Python needed, ArduPilot SITL is included.</li>
+<li><b>Computer:</b> as a guide, one that runs X-Plane 12 well: 4 cores or more, 16 GB of RAM, a dedicated graphics card with OpenGL 3.3.</li>
+<li><b>Tested on:</b> a Lenovo LOQ laptop with an RTX 4050, about 28 frames per second at 1280×1024. Without a dedicated card it runs too, but slower.</li>
+<li><b>Internet:</b> only for downloading maps, not in flight.</li>
+</ul>
+<ol>
+<li>Download <b>all parts</b> of the archive (<code>.001</code>, <code>.002</code>…) from the <a href="{{ site.repo }}/releases/latest">release page</a> into one folder. The archive is large: it comes with prepared maps.</li>
+<li>Open the first part, <code>.001</code>, in <a href="https://www.7-zip.org/">7-Zip</a> and extract it. The other parts are picked up automatically.</li>
+<li>Run the <code>.exe</code>. If Windows shows a warning, click “More info”, then “Run anyway”.</li>
+<li>To fly in another area, <a href="/posts/prepare-your-area-map-3d.html">prepare its map</a>.</li>
+</ol>
+<p><a href="{{ site.repo }}/releases">What’s new: all versions</a> · <a href="{{ site.repo }}#if-unpacking-fails">If unpacking fails</a></p>
+</div>
+
 <h2 class="sec">Start here</h2>
 <ul class="list">
 <li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/22">Mission Analyzer among free UAV simulators: where it stands and what makes it different</a><time>2026-12-14</time></li>

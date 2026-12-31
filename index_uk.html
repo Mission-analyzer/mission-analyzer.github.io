@@ -11,6 +11,23 @@ permalink: /uk/
 <p class="about">Програма для Windows: готує місії ArduPilot для літаків і дає пролетіти їх в ArduPlane SITL. Працює з флешки без інтернету. Нижче статті про те, як вона влаштована.</p>
 </header>
 
+<h2 class="sec">Що потрібно та як запустити</h2>
+<div class="quick">
+<ul>
+<li><b>Система:</b> Windows, 64 біти. Python не потрібен, ArduPilot SITL уже всередині.</li>
+<li><b>Комп’ютер:</b> орієнтир такий самий, як для комфортної роботи X-Plane 12: від 4 ядер, 16 ГБ пам’яті, окрема відеокарта з OpenGL 3.3.</li>
+<li><b>Перевірено:</b> ноутбук Lenovo LOQ з RTX 4050, близько 28 кадрів за секунду при 1280×1024. Без окремої відеокарти теж працює, але повільніше.</li>
+<li><b>Інтернет:</b> тільки щоб завантажити карти, у польоті не потрібен.</li>
+</ul>
+<ol>
+<li>Завантажте <b>всі частини</b> архіву (<code>.001</code>, <code>.002</code>…) зі <a href="{{ site.repo }}/releases/latest">сторінки випуску</a> в одну папку. Архів великий, бо в ньому вже є підготовлені карти.</li>
+<li>Відкрийте першу частину, <code>.001</code>, у <a href="https://www.7-zip.org/">7-Zip</a> і розпакуйте. Решту він знайде сам.</li>
+<li>Запустіть <code>.exe</code>. Якщо Windows покаже попередження, натисніть «Докладніше», потім «Усе одно запустити».</li>
+<li>Щоб літати в іншому районі, <a href="/posts/prepare-your-area-map-3d.html" hreflang="en">підготуйте його карту</a> <span class="en">англ.</span></li>
+</ol>
+<p><a href="{{ site.repo }}/releases">Що нового: усі версії</a> · <a href="{{ site.repo }}#if-unpacking-fails">Якщо архів не розпаковується</a> <span class="en">англ.</span></p>
+</div>
+
 <h2 class="sec">Статті українською</h2>
 <ul class="list">
 {% assign all = site.pages | where: "layout", "post" | where: "lang", "uk" | sort: "date" | reverse %}{% for p in all %}<li><a href="{{ p.url }}">{{ p.title }}</a><time>{{ p.date | date: "%Y-%m-%d" }}</time></li>
