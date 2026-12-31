@@ -1,17 +1,17 @@
 ---
 layout: default
 ---
-<nav class="top"><a href="{{ '/' | relative_url }}">← Mission Analyzer</a></nav>
+{% if page.lang == "uk" %}{% assign home = "/uk/" %}{% else %}{% assign home = "/" %}{% endif %}<nav class="top"><a href="{{ home | relative_url }}">← Mission Analyzer</a></nav>
 <article>
 <h1 class="post">{{ page.title }}</h1>
-<div class="meta">{{ page.date | date: "%-d %B %Y" }}</div>
+<div class="meta">{% if page.lang == "uk" %}{% assign m = page.date | date: "%-m" | minus: 1 %}{% assign months = "січня,лютого,березня,квітня,травня,червня,липня,серпня,вересня,жовтня,листопада,грудня" | split: "," %}{{ page.date | date: "%-d" }} {{ months[m] }} {{ page.date | date: "%Y" }}{% else %}{{ page.date | date: "%-d %B %Y" }}{% endif %}</div>
 {{ content }}
 </article>
-{% assign all = site.pages | where: "layout", "post" | sort: "date" | reverse %}{% assign n = all.size %}{% if n > 1 %}{% for p in all %}{% if p.url == page.url %}{% assign here = forloop.index0 %}{% endif %}{% endfor %}<h2 class="sec">Read next</h2>
+{% assign all = site.pages | where: "layout", "post" | where: "lang", page.lang | sort: "date" | reverse %}{% assign n = all.size %}{% if n > 1 %}{% for p in all %}{% if p.url == page.url %}{% assign here = forloop.index0 %}{% endif %}{% endfor %}<h2 class="sec">{% if page.lang == "uk" %}Читайте далі{% else %}Read next{% endif %}</h2>
 <ul class="list">
 {% for i in (1..3) %}{% if i < n %}{% assign k = here | plus: i | modulo: n %}{% assign p = all[k] %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><time>{{ p.date | date: "%Y-%m-%d" }}</time></li>
 {% endif %}{% endfor %}</ul>
 {% endif %}<div class="discuss">
-<a class="btn" href="{{ page.discussion }}">Discuss on GitHub</a>
-<a class="btn sec" href="{{ site.repo }}/releases/latest">Download Mission Analyzer</a>
+<a class="btn" href="{{ page.discussion }}">{% if page.lang == "uk" %}Обговорити на GitHub{% else %}Discuss on GitHub{% endif %}</a>
+<a class="btn sec" href="{{ site.repo }}/releases/latest">{% if page.lang == "uk" %}Завантажити Mission Analyzer{% else %}Download Mission Analyzer{% endif %}</a>
 </div>

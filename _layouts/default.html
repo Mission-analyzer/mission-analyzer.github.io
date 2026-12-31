@@ -1,15 +1,19 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang }}">
+{% assign lang = page.lang | default: site.lang %}{% if lang == "uk" %}{% assign home = "/uk/" %}{% assign other_home = "/" %}{% assign other = page.url | remove_first: "/uk" %}{% assign site_d = site.description_uk %}{% assign tail = " — симулятор БПЛА для ArduPilot SITL" %}{% else %}{% assign home = "/" %}{% assign other_home = "/uk/" %}{% assign other = page.url | prepend: "/uk" %}{% assign site_d = site.description %}{% assign tail = " — fixed-wing UAV simulator for ArduPilot SITL" %}{% endif %}{% assign pair = site.pages | where: "url", other | first %}<!DOCTYPE html>
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-{% if page.title %}{% assign t = page.title | append: " — " | append: site.title %}{% else %}{% assign t = site.title | append: " — fixed-wing UAV simulator for ArduPilot SITL" %}{% endif %}
-{% assign d = page.description | default: site.description %}
+{% if page.title %}{% assign t = page.title | append: " — " | append: site.title %}{% else %}{% assign t = site.title | append: tail %}{% endif %}
+{% assign d = page.description | default: site_d %}
 {% assign img = "/images/social_preview.jpg" %}{% if page.layout == "post" %}{% assign bits = content | split: 'src="/images/' %}{% if bits.size > 1 %}{% assign first = bits[1] | split: '"' | first %}{% assign img = "/images/" | append: first %}{% endif %}{% endif %}{% if page.image %}{% assign img = page.image %}{% endif %}
 <title>{{ t }}</title>
 <meta name="description" content="{{ d | escape }}">
 <meta name="author" content="{{ site.author }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{% if pair %}{% if lang == "uk" %}{% assign u_uk = page.url %}{% assign u_en = other %}{% else %}{% assign u_uk = other %}{% assign u_en = page.url %}{% endif %}<link rel="alternate" hreflang="en" href="{{ u_en | absolute_url }}">
+<link rel="alternate" hreflang="uk" href="{{ u_uk | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ u_en | absolute_url }}">
+{% endif %}<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ home | append: 'feed.xml' | absolute_url }}">
 <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
@@ -23,21 +27,22 @@
 {% if page.layout == "post" %}<meta property="article:published_time" content="{{ page.date | date: "%Y-%m-%d" }}">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"TechArticle","headline":{{ page.title | jsonify }},"description":{{ d | jsonify }},"image":{{ img | absolute_url | jsonify }},"datePublished":"{{ page.date | date: "%Y-%m-%d" }}","dateModified":"{{ page.updated | default: page.date | date: "%Y-%m-%d" }}","inLanguage":"{{ site.lang }}","author":{"@type":"Person","name":{{ site.author | jsonify }},"url":{{ "/" | absolute_url | jsonify }}},"publisher":{"@type":"Person","name":{{ site.author | jsonify }}},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }}},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ site.title | jsonify }},"item":{{ "/" | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }}}]}
+{"@type":"TechArticle","headline":{{ page.title | jsonify }},"description":{{ d | jsonify }},"image":{{ img | absolute_url | jsonify }},"datePublished":"{{ page.date | date: "%Y-%m-%d" }}","dateModified":"{{ page.updated | default: page.date | date: "%Y-%m-%d" }}","inLanguage":"{{ lang }}","author":{"@type":"Person","name":{{ site.author | jsonify }},"url":{{ "/" | absolute_url | jsonify }}},"publisher":{"@type":"Person","name":{{ site.author | jsonify }}},"mainEntityOfPage":{{ page.url | absolute_url | jsonify }}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":{{ site.title | jsonify }},"item":{{ home | absolute_url | jsonify }}},{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }}}]}
 ]}
 </script>
-{% elsif page.url == "/" %}<script type="application/ld+json">
+{% elsif page.url == home %}<script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ "/" | absolute_url | jsonify }},"inLanguage":"{{ site.lang }}"},
-{"@type":"SoftwareApplication","name":{{ site.title | jsonify }},"description":{{ site.description | jsonify }},"url":{{ "/" | absolute_url | jsonify }},"image":{{ img | absolute_url | jsonify }},"operatingSystem":"Windows","applicationCategory":"SimulationApplication","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":{{ site.repo | append: "/releases/latest" | jsonify }},"author":{"@type":"Person","name":{{ site.author | jsonify }}},"sameAs":{{ site.repo | jsonify }}}
+{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ home | absolute_url | jsonify }},"inLanguage":"{{ lang }}"},
+{"@type":"SoftwareApplication","name":{{ site.title | jsonify }},"description":{{ site_d | jsonify }},"url":{{ "/" | absolute_url | jsonify }},"image":{{ img | absolute_url | jsonify }},"operatingSystem":"Windows","applicationCategory":"SimulationApplication","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":{{ site.repo | append: "/releases/latest" | jsonify }},"author":{"@type":"Person","name":{{ site.author | jsonify }}},"sameAs":{{ site.repo | jsonify }}}
 ]}
 </script>
 {% endif %}</head>
 <body><div class="wrap">
+<div class="lang">{% if lang == "uk" %}<b>Українська</b><a href="{% if pair %}{{ other }}{% else %}{{ other_home }}{% endif %}" hreflang="en" lang="en">English</a>{% else %}<a href="{% if pair %}{{ other }}{% else %}{{ other_home }}{% endif %}" hreflang="uk" lang="uk">Українська</a><b>English</b>{% endif %}<a href="{{ home }}feed.xml">RSS</a></div>
 <main>
 {{ content }}
 </main>
-<footer>(c) {{ site.author }}, s.gorbi@gmail.com · Questions and comments: <a href="{{ site.repo }}/discussions">GitHub Discussions</a></footer>
+<footer>(c) {{ site.author }}, s.gorbi@gmail.com · {% if lang == "uk" %}Запитання та коментарі{% else %}Questions and comments{% endif %}: <a href="{{ site.repo }}/discussions">GitHub Discussions</a></footer>
 </div></body>
 </html>
