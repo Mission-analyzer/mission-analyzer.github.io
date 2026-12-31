@@ -41,3 +41,4 @@ article blockquote{margin:16px 0;padding:4px 16px;border-left:3px solid var(--gr
 .lang a{text-decoration:none}.lang a:hover{color:var(--accent)}
 .lang b{color:var(--text);font-weight:600}
 ul.list li .en{color:var(--muted);font-size:13px}
+.quick{max-width:760px;padding-top:6px}.quick li{margin:8px 0}.quick b{color:var(--text)}.quick .en{color:var(--muted);font-size:13px}
