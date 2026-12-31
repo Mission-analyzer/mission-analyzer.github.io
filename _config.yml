@@ -1,5 +1,6 @@
 title: Mission Analyzer
 description: Free fixed-wing UAV simulator for ArduPlane SITL with a nose camera, HUD, 3D city and thermal view. Articles on how it is built.
+description_uk: Безплатний симулятор БПЛА літакового типу для ArduPlane SITL із носовою камерою, HUD, тривимірним містом і тепловізором. Статті про те, як він влаштований.
 url: https://mission-analyzer.github.io
 baseurl: ""
 lang: en
@@ -12,6 +13,19 @@ kramdown:
 plugins:
   - jekyll-sitemap
 defaults:
+  - scope:
+      path: ""
+    values:
+      lang: en
+  - scope:
+      path: "uk"
+    values:
+      lang: uk
+  - scope:
+      path: "uk/posts"
+    values:
+      layout: post
+      lang: uk
   - scope:
       path: "posts"
     values:

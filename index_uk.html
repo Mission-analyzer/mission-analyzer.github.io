@@ -1,0 +1,67 @@
+---
+layout: default
+lang: uk
+permalink: /uk/
+---
+<header>
+<h1>Mission Analyzer</h1>
+<div class="tag">Симулятор БПЛА літакового типу для ArduPlane SITL · носова камера з HUD · тривимірне місто · тепловізор</div>
+<img class="hero" src="/images/hero.jpg" width="1665" height="480" alt="Вкладка симуляції Mission Analyzer: носова камера та карта місії над Києвом">
+<div class="btns"><a class="btn" href="{{ site.repo }}/releases/latest">Завантажити для Windows</a><a class="btn sec" href="{{ site.repo }}">Репозиторій GitHub</a><a class="btn sec" href="{{ site.repo }}/discussions">Обговорення</a></div>
+<p class="about">Програма для Windows: готує місії ArduPilot для літаків і дає пролетіти їх в ArduPlane SITL. Працює з флешки без інтернету. Нижче статті про те, як вона влаштована.</p>
+</header>
+
+<h2 class="sec">Статті українською</h2>
+<ul class="list">
+{% assign all = site.pages | where: "layout", "post" | where: "lang", "uk" | sort: "date" | reverse %}{% for p in all %}<li><a href="{{ p.url }}">{{ p.title }}</a><time>{{ p.date | date: "%Y-%m-%d" }}</time></li>
+{% endfor %}</ul>
+
+<h2 class="sec">Почніть звідси</h2>
+<ul class="list">
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/22" hreflang="en">Mission Analyzer серед безплатних симуляторів БПЛА: місце та відмінності <span class="en">англ.</span></a><time>2026-12-14</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/19" hreflang="en">Як влаштований симулятор Mission Analyzer: архітектура, плюси та мінуси <span class="en">англ.</span></a><time>2026-12-08</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/14" hreflang="en">Політ БПЛА на малій висоті: симуляція та орієнтування за картою <span class="en">англ.</span></a><time>2026-11-21</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/17" hreflang="en">Mission Analyzer 1.1.2: симулятор ArduPlane SITL у дії (відео) <span class="en">англ.</span></a><time>2026-11-28</time></li>
+</ul>
+
+<h2 class="sec">Моделі літаків для ArduPilot SITL</h2>
+<ul class="list">
+<li><a href="/posts/hand-launch-ardupilot-sitl-lua.html" hreflang="en">Запуск літака з руки в ArduPilot SITL: скрипт Lua <span class="en">англ.</span></a><time>2026-12-22</time></li>
+<li><a href="/posts/heewing-t2-cruza-ardupilot-sitl.html" hreflang="en">Heewing T2 Cruza в ArduPilot SITL: модель за даними реальних польотів <span class="en">англ.</span></a><time>2026-12-15</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/10" hreflang="en">Модель літака XX-1 в ArduPlane SITL <span class="en">англ.</span></a><time>2026-10-02</time></li>
+<li><a href="/posts/pyro-cartridge-launch-ardupilot-sitl.html" hreflang="en">Як змоделювати запуск БПЛА піропатроном в ArduPlane SITL <span class="en">англ.</span></a><time>2026-10-04</time></li>
+</ul>
+
+<h2 class="sec">Карти, рельєф та орієнтири</h2>
+<ul class="list">
+<li><a href="/posts/uav-simulator-landmark-catalogs.html" hreflang="en">Довідники орієнтирів: від аеродромів до телевеж, заправок і стоянок фур <span class="en">англ.</span></a><time>2026-12-29</time></li>
+<li><a href="/posts/night-flight-uav-simulator-moon.html" hreflang="en">Нічний політ у симуляторі: Місяць, ліхтарі та вікна <span class="en">англ.</span></a><time>2026-12-28</time></li>
+<li><a href="/posts/prepare-your-area-map-3d.html" hreflang="en">Як підготувати свій район для симулятора: карта й 3D-орієнтири <span class="en">англ.</span></a><time>2026-12-19</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/16" hreflang="en">Виправлення SRTM за FABDEM: прибираємо «горби» від будинків <span class="en">англ.</span></a><time>2026-11-26</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/13" hreflang="en">Лінійні орієнтири на рельєфі SRTM: дороги, залізниці, мости, вода й аеродроми <span class="en">англ.</span></a><time>2026-11-15</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/12" hreflang="en">Завантаження лінійних орієнтирів: від Overpass до Overture <span class="en">англ.</span></a><time>2026-11-14</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/20" hreflang="en">Відкриті каталоги аеродромів України та Білорусі для симуляторів БПЛА <span class="en">англ.</span></a><time>2026-12-09</time></li>
+</ul>
+
+<h2 class="sec">3D-об’єкти</h2>
+<ul class="list">
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/18" hreflang="en">Які 3D-формати читає Mission Analyzer і чому <span class="en">англ.</span></a><time>2026-12-03</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/15" hreflang="en">Малюємо пам’ятки міста в 3D за допомогою ШІ: від циліндрів до Великої лаврської дзвіниці <span class="en">англ.</span></a><time>2026-11-21</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/21" hreflang="en">Рухома 3D-техніка в Mission Analyzer <span class="en">англ.</span></a><time>2026-12-12</time></li>
+</ul>
+
+<h2 class="sec">Планування місій</h2>
+<ul class="list">
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/7" hreflang="en">Чому маршрут дрона треба оптимізувати на землі, а не в повітрі <span class="en">англ.</span></a><time>2026-09-11</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/6" hreflang="en">Оптимізація маршруту на практиці: що ламається, коли справді пробуєш <span class="en">англ.</span></a><time>2026-09-07</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/5" hreflang="en">Від пошуку проблем до побудови маршрутів: де ми з автоматичними місіями <span class="en">англ.</span></a><time>2026-09-06</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/4" hreflang="en">Автоматичний обхід населених пунктів <span class="en">англ.</span></a><time>2026-09-03</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/3" hreflang="en">Розмітка MCP: як зробити Lua-скрипти ArduPilot видимими в Mission Analyzer <span class="en">англ.</span></a><time>2026-09-01</time></li>
+</ul>
+
+<h2 class="sec">Нотатки розробника</h2>
+<ul class="list">
+<li><a href="/posts/simulator-log.html" hreflang="en">Журнал симулятора: головний інструмент розробника <span class="en">англ.</span></a><time>2026-12-19</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/9" hreflang="en">Mission Analyzer: чому Python, а не C++ <span class="en">англ.</span></a><time>2026-09-16</time></li>
+<li><a href="https://github.com/Mission-analyzer/Mission-analyzer-python/discussions/8" hreflang="en">Захист ArduPilot від підміни GPS: перехресна перевірка датчиків <span class="en">англ.</span></a><time>2026-09-14</time></li>
+</ul>

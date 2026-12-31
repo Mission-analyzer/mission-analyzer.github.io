@@ -3,12 +3,16 @@ layout: null
 sitemap: false
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-{% assign all = site.pages | where: "layout", "post" | sort: "date" | reverse %}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign posts = site.pages | where: "layout", "post" | sort: "date" | reverse %}{% assign en = posts | where: "lang", "en" %}{% assign uk = posts | where: "lang", "uk" %}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{{ "/" | absolute_url }}</loc>
-    <lastmod>{{ all.first.date | date: "%Y-%m-%d" }}</lastmod>
+    <lastmod>{{ en.first.date | date: "%Y-%m-%d" }}</lastmod>
   </url>
-{% for p in all %}  <url>
+  <url>
+    <loc>{{ "/uk/" | absolute_url }}</loc>
+    <lastmod>{{ uk.first.date | date: "%Y-%m-%d" }}</lastmod>
+  </url>
+{% for p in posts %}  <url>
     <loc>{{ p.url | absolute_url }}</loc>
     <lastmod>{{ p.updated | default: p.date | date: "%Y-%m-%d" }}</lastmod>
   </url>
