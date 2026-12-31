@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
 {% if page.title %}{% assign t = page.title | append: " — " | append: site.title %}{% else %}{% assign t = site.title | append: tail %}{% endif %}
 {% assign d = page.description | default: site_d %}
 {% assign img = "/images/social_preview.jpg" %}{% if page.layout == "post" %}{% assign bits = content | split: 'src="/images/' %}{% if bits.size > 1 %}{% assign first = bits[1] | split: '"' | first %}{% assign img = "/images/" | append: first %}{% endif %}{% endif %}{% if page.image %}{% assign img = page.image %}{% endif %}
