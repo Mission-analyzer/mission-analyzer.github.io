@@ -24,7 +24,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<script>try{var t=localStorage.getItem("theme");if(t=="light"||t=="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=2">
 {% if page.layout == "post" %}<meta property="article:published_time" content="{{ page.date | date: "%Y-%m-%d" }}">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -40,7 +41,12 @@
 </script>
 {% endif %}</head>
 <body><div class="wrap">
-<div class="lang">{% if lang == "uk" %}<b>Українська</b><a href="{% if pair %}{{ other }}{% else %}{{ other_home }}{% endif %}" hreflang="en" lang="en">English</a>{% else %}<a href="{% if pair %}{{ other }}{% else %}{{ other_home }}{% endif %}" hreflang="uk" lang="uk">Українська</a><b>English</b>{% endif %}<a href="{{ home }}feed.xml">RSS</a></div>
+<div class="lang">{% if lang == "uk" %}<b>Українська</b><a href="{% if pair %}{{ other }}{% else %}{{ other_home }}{% endif %}" hreflang="en" lang="en">English</a>{% else %}<a href="{% if pair %}{{ other }}{% else %}{{ other_home }}{% endif %}" hreflang="uk" lang="uk">Українська</a><b>English</b>{% endif %}<a href="{{ home }}feed.xml">RSS</a><button id="theme" type="button" hidden></button></div>
+<script>(function(){var r=document.documentElement,b=document.getElementById("theme"),m=window.matchMedia("(prefers-color-scheme: light)");
+function light(){var t=r.getAttribute("data-theme");return t?t=="light":m.matches}
+function label(){b.textContent=light()?"☾ {% if lang == "uk" %}Темна{% else %}Dark{% endif %}":"☀ {% if lang == "uk" %}Світла{% else %}Light{% endif %}"}
+b.onclick=function(){var t=light()?"dark":"light";r.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}label()};
+if(m.addEventListener)m.addEventListener("change",label);label();b.hidden=false})()</script>
 <main>
 {{ content }}
 </main>
