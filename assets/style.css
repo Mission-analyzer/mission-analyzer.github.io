@@ -1,11 +1,14 @@
-:root{--bg:#0c0e0c;--panel:#151915;--line:#263026;--text:#e6ebe6;--muted:#9aa59a;--green:#22a33a;--accent:#00dc00;--link:#8fe08f}
+:root{--bg:#0c0e0c;--panel:#151915;--line:#263026;--text:#e6ebe6;--muted:#9aa59a;--green:#22a33a;--accent:#00dc00;--link:#8fe08f;--head:#fff;color-scheme:dark}
+/* світла тема: за налаштуванням системи або кнопкою */
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#fff;--panel:#f3f6f3;--line:#d5ddd5;--text:#1c231d;--muted:#5a665b;--green:#1a812d;--accent:#147a27;--link:#137026;--head:#0c130d;color-scheme:light}}
+:root[data-theme=light]{--bg:#fff;--panel:#f3f6f3;--line:#d5ddd5;--text:#1c231d;--muted:#5a665b;--green:#1a812d;--accent:#147a27;--link:#137026;--head:#0c130d;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:0 24px}
 a{color:var(--link)}
 header{padding:40px 0 24px;border-bottom:1px solid var(--line)}
 h1{margin:0;font-size:40px;letter-spacing:-.5px;line-height:1.2}
-h1 small{font-size:18px;color:#96c896;font-weight:400;margin-left:10px}
+h1 small{font-size:18px;color:var(--muted);font-weight:400;margin-left:10px}
 .tag{color:var(--accent);margin:6px 0 18px;font-size:19px}
 .hero{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
 .btns,.discuss{margin:22px 0 4px;display:flex;gap:12px;flex-wrap:wrap}
@@ -24,7 +27,7 @@ nav.top{padding:24px 0 0}nav.top a{text-decoration:none;color:var(--muted)}nav.t
 article{max-width:760px}
 h1.post{font-size:34px;margin:18px 0 6px}
 .meta{color:var(--muted);font-size:15px;margin-bottom:24px}
-article h2{font-size:24px;margin:36px 0 10px;color:#fff}
+article h2{font-size:24px;margin:36px 0 10px;color:var(--head)}
 article h3{font-size:19px;margin:26px 0 8px}
 article img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:18px 0 6px}
 article em{color:var(--muted)}
@@ -39,6 +42,7 @@ article blockquote{margin:16px 0;padding:4px 16px;border-left:3px solid var(--gr
 /* мова, RSS */
 .lang{display:flex;justify-content:flex-end;gap:16px;padding:14px 0 0;font-size:15px;color:var(--muted)}
 .lang a{text-decoration:none}.lang a:hover{color:var(--accent)}
+.lang button{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer}.lang button:hover{color:var(--accent)}
 .lang b{color:var(--text);font-weight:600}
 ul.list li .en{color:var(--muted);font-size:13px}
 .quick{max-width:760px;padding-top:6px}.quick li{margin:8px 0}.quick b{color:var(--text)}.quick .en{color:var(--muted);font-size:13px}
